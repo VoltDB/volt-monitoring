@@ -333,7 +333,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "max(1 - (voltdb_idle_time_pauses_seconds_sum{namespace=\"$cluster\",host_name=~\"$host\",partition_id=~\"$partition\"})/60)",
+          "expr": "max(((1 - rate(voltdb_idle_time_pauses_seconds_sum{namespace=\"$cluster\",host_name=~\"$host\",partition_id=~\"$partition\"}[5m])) unless on (host_name) voltdb_systeminformation_overview_host_info{namespace=\"$cluster\",v2=\"1\",version=~\"15[.].*|16[.]0([.].*)?\"}) or ((1 - voltdb_idle_time_pauses_seconds_sum{namespace=\"$cluster\",host_name=~\"$host\",partition_id=~\"$partition\"}/60) and on (host_name) voltdb_systeminformation_overview_host_info{namespace=\"$cluster\",v2=\"1\",version=~\"15[.].*|16[.]0([.].*)?\"}))",
           "instant": false,
           "legendFormat": "{{host_name}}",
           "range": true,
@@ -569,7 +569,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max by (site_id) (1- voltdb_idle_time_pauses_seconds_sum{namespace=\"$cluster\",host_name=~\"$host\",site_id=~\"$site\"}/60)",
+          "expr": "max by (site_id) (((1 - rate(voltdb_idle_time_pauses_seconds_sum{namespace=\"$cluster\",host_name=~\"$host\",site_id=~\"$site\"}[5m])) unless on (host_name) voltdb_systeminformation_overview_host_info{namespace=\"$cluster\",v2=\"1\",version=~\"15[.].*|16[.]0([.].*)?\"}) or ((1 - voltdb_idle_time_pauses_seconds_sum{namespace=\"$cluster\",host_name=~\"$host\",site_id=~\"$site\"}/60) and on (host_name) voltdb_systeminformation_overview_host_info{namespace=\"$cluster\",v2=\"1\",version=~\"15[.].*|16[.]0([.].*)?\"}))",
           "legendFormat": "{{site_id}}",
           "range": true,
           "refId": "B"
