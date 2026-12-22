@@ -3064,7 +3064,7 @@
         "calculate": false,
         "cellGap": 1,
         "cellValues": {
-          "unit": "ms"
+          "unit": "s"
         },
         "color": {
           "exponent": 0.5,
@@ -3106,7 +3106,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "avg (voltdb_dr_producer_partition_round_trip_time_seconds_bucket{namespace=\"$cluster\"}) by (partition_id, host_id)",
+          "expr": "sum by (partition_id, host_id) (rate(voltdb_dr_producer_partition_round_trip_time_seconds_sum{namespace=\"$cluster\"}[$__rate_interval])) / (sum by (partition_id, host_id) (rate(voltdb_dr_producer_partition_round_trip_time_seconds_count{namespace=\"$cluster\"}[$__rate_interval])) > 0)",
           "legendFormat": "{{partition_id}}",
           "range": true,
           "refId": "A"
